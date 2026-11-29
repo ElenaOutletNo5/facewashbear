@@ -62,8 +62,32 @@
   const formToMailToken = "g4kUNFY8Ri0LN7L1";
   if (!form || !phone) return;
 
+  function formatPhone(value) {
+    let digits = String(value || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.charAt(0) === "8") digits = "7" + digits.slice(1);
+    if (digits.charAt(0) !== "7") digits = "7" + digits;
+    digits = digits.slice(0, 11);
+
+    let out = "+7";
+    if (digits.length > 1) out += " (" + digits.slice(1, 4);
+    if (digits.length >= 4) out += ")";
+    if (digits.length > 4) out += " " + digits.slice(4, 7);
+    if (digits.length > 7) out += "-" + digits.slice(7, 9);
+    if (digits.length > 9) out += "-" + digits.slice(9, 11);
+    return out;
+  }
+
+  phone.addEventListener("focus", function () {
+    if (!this.value) this.value = "+7";
+  });
+
+  phone.addEventListener("blur", function () {
+    if (this.value === "+7") this.value = "";
+  });
+
   phone.addEventListener("input", function () {
-    this.value = this.value.replace(/[^0-9+\-() ]/g, "");
+    this.value = formatPhone(this.value);
   });
 
   const showThanks = function () {
