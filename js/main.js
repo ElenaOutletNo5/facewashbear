@@ -59,6 +59,7 @@
   const phone = document.querySelector("#order-form input[name='phone']");
   const thanks = document.getElementById("order-form-thanks");
   const thanksClose = document.getElementById("order-form-thanks-close");
+  const formToMailToken = "g4kUNFY8Ri0LN7L1";
   if (!form || !phone) return;
 
   phone.addEventListener("input", function () {
@@ -109,25 +110,25 @@
     // Благодарность показываем сразу, отправка продолжается сама.
     const thanksTimer = window.setTimeout(finishThanks, 700);
 
-    fetch(form.action, {
+    fetch("https://api.formtomail.ru/send", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json"
+        Authorization: "Bearer " + formToMailToken,
+        "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        name: name,
-        phone: phoneValue,
-        _subject: "Заявка с сайта FACE WASH BEAR"
+        title: "Новая заявка",
+        body: {
+          "Имя": name,
+          "Телефон": phoneValue
+        }
       })
     })
       .then(function (response) {
         if (!response.ok) throw new Error("status");
         return response.json();
       })
-      .then(function (data) {
-        const queued = data && /activat/i.test(String(data.message || ""));
-        if (!data || (String(data.success) !== "true" && !queued)) throw new Error("send");
+      .then(function () {
         window.clearTimeout(thanksTimer);
         finishThanks();
       })
