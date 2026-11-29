@@ -117,10 +117,11 @@
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        title: "Новая заявка",
+        title: "Новая заявка — Face Wash Bear",
         body: {
           "Имя": name,
-          "Телефон": phoneValue
+          "Телефон": phoneValue,
+          "Сайт": "facewashbear.ru"
         }
       })
     })
