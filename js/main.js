@@ -79,7 +79,13 @@
   }
 
   phone.addEventListener("focus", function () {
-    if (!this.value) this.value = "+7";
+    if (!this.value || this.value === "+7") {
+      this.value = "+7";
+      window.requestAnimationFrame(() => {
+        const pos = this.value.length;
+        this.setSelectionRange(pos, pos);
+      });
+    }
   });
 
   phone.addEventListener("blur", function () {
@@ -89,6 +95,8 @@
   phone.addEventListener("input", function () {
     this.value = formatPhone(this.value);
   });
+
+  phone.value = formatPhone(phone.value || "+7");
 
   const showThanks = function () {
     if (!thanks) return;
